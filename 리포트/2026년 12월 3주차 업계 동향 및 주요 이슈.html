@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>미디어커머스 업계 동향 리포트 – 2026-12-21</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <style>
+    :root {
+      --primary: #23233f;
+      --accent: #d6537f;
+      --bg: #f4f4f7;
+      --card: #ffffff;
+      --border: #e8e8ef;
+      --text: #2b2b38;
+      --muted: #8a8a9d;
+      --c1: #d6537f; --c2: #14988a; --c3: #6a5ae0; --c4: #2f6bdb;
+      --g1: linear-gradient(135deg,#f2b8cb,#d6537f);
+      --g2: linear-gradient(135deg,#8fd8cf,#14988a);
+      --g3: linear-gradient(135deg,#b3a8f2,#6a5ae0);
+      --g4: linear-gradient(135deg,#9dbef4,#2f6bdb);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+      background: var(--bg); color: var(--text); font-size: 15px; line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 헤더 (배경은 전체 폭, 내용은 본문과 같은 1180px 컬럼에 정렬) */
+    header {
+      background: #16162e; color: #fff; padding: 40px 0 32px;
+      background-image:
+        radial-gradient(900px 400px at 88% -60%, rgba(106,90,224,.38), transparent 62%),
+        radial-gradient(700px 320px at 6% 130%, rgba(214,83,127,.20), transparent 60%);
+    }
+    .header-inner { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+    header .meta { font-size: 12px; letter-spacing: .04em; opacity: .58; margin-bottom: 10px; }
+    header h1 { font-size: 27px; font-weight: 800; margin-bottom: 0; letter-spacing: -.03em; }
+    /* 헤드라인: 박스 없이 헤더에 녹여든 번호 리스트 */
+    .headline-area { margin-top: 22px; padding-top: 19px; border-top: 1px solid rgba(255,255,255,.13); }
+    .headline-label { font-size: 11.5px; font-weight: 700; letter-spacing: .12em; opacity: .55; margin-bottom: 13px; text-transform: uppercase; }
+    .headlines { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 36px; }
+    .hl { display: flex; align-items: baseline; gap: 11px; }
+    .hl .num { flex: 0 0 auto; font-size: 13.5px; font-weight: 800; color: #f0a4c0; font-variant-numeric: tabular-nums; }
+    .hl .txt { font-size: 14px; line-height: 1.5; font-weight: 600; color: rgba(255,255,255,.9); letter-spacing: -.01em; }
+    @media (max-width: 680px) { .headlines { grid-template-columns: 1fr; } }
+
+    /* 본문 */
+    main { max-width: 1180px; margin: 34px auto; padding: 0 20px 56px; }
+    .section { margin-bottom: 44px; }
+    .section-head { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; }
+    .section-head .dot { width: 10px; height: 10px; border-radius: 3px; }
+    .section-head h2 { font-size: 18px; font-weight: 800; color: var(--primary); letter-spacing: -.02em; }
+    .section-head .count { font-size: 12px; font-weight: 700; color: var(--muted); background: #e9e9f1; border-radius: 20px; padding: 2px 10px; }
+    .section-head .hint { margin-left: auto; font-size: 12px; color: #b3b3c2; }
+
+    /* 섹션별 '이번주 이슈 요약' 박스 */
+    .section-summary { background: #fff; border: 1px solid var(--border); border-left: 3px solid var(--c1); border-radius: 14px; padding: 16px 20px 17px; margin-bottom: 18px; box-shadow: 0 1px 3px rgba(22,22,46,.04); }
+    .section-summary .ss-label { display: inline-block; font-size: 10.5px; font-weight: 700; letter-spacing: .06em; color: #fff; padding: 3px 10px; border-radius: 6px; margin-bottom: 10px; }
+    .section-summary p { font-size: 13.5px; line-height: 1.8; color: #4a4a5e; }
+    .section-summary b { color: var(--primary); font-weight: 700; }
+
+    .rail { display: flex; gap: 18px; overflow-x: auto; padding: 6px 4px 18px; scroll-snap-type: x mandatory; }
+    .rail::-webkit-scrollbar { height: 6px; }
+    .rail::-webkit-scrollbar-track { background: transparent; }
+    .rail::-webkit-scrollbar-thumb { background: #d2d2de; border-radius: 3px; }
+    .rail::-webkit-scrollbar-thumb:hover { background: #b9b9c9; }
+
+    .card {
+      flex: 0 0 300px; width: 300px; background: var(--card);
+      border: 1px solid var(--border); border-radius: 18px; overflow: hidden;
+      scroll-snap-align: start; display: flex; flex-direction: column;
+      transition: transform .18s ease, box-shadow .18s ease;
+      position: relative; cursor: pointer;
+      box-shadow: 0 1px 3px rgba(22,22,46,.05);
+    }
+    .card:hover { transform: translateY(-5px); box-shadow: 0 16px 36px rgba(22,22,46,.15); }
+
+    /* 이미지: 카드 상단을 크게 차지하고, 제목을 이미지 위에 얹는다 */
+    .card-img {
+      position: relative; height: 200px; background-size: cover; background-position: center; background-repeat: no-repeat;
+      display: flex; align-items: flex-end;
+    }
+    /* 밝은 기사 사진에서도 흰 제목이 읽히도록 하단을 어둡게 */
+    .card-img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,10,25,.04) 0%, rgba(10,10,25,.08) 38%, rgba(10,10,25,.88) 100%); }
+    .card-tag { position: absolute; top: 12px; right: 12px; z-index: 2; color: #fff; font-size: 10.5px; font-weight: 700; padding: 4px 11px; border-radius: 20px; letter-spacing: .01em; box-shadow: 0 2px 8px rgba(0,0,0,.18); }
+
+    .card-title {
+      position: relative; z-index: 2; padding: 0 17px 16px;
+      font-size: 16.5px; font-weight: 800; line-height: 1.36; color: #fff; letter-spacing: -.02em;
+      text-shadow: 0 2px 12px rgba(0,0,0,.5);
+      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+    }
+
+    .card-body { padding: 15px 17px 0; display: flex; flex-direction: column; flex: 1; }
+    .card-summary { font-size: 13px; line-height: 1.65; color: #56566a; margin-bottom: 12px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .card-impl { margin-top: auto; background: #f7f4f9; border-radius: 10px; padding: 10px 12px; font-size: 12px; color: #6b3552; line-height: 1.5; }
+    .card-impl b { color: var(--accent); }
+
+    .card-foot { display: flex; align-items: center; justify-content: space-between; padding: 12px 17px 14px; margin-top: 12px; border-top: 1px solid #f1f1f6; }
+    .card-foot a { font-size: 12px; font-weight: 700; color: var(--accent); text-decoration: none; }
+    .card-date { font-size: 12px; color: #b3b3c2; font-variant-numeric: tabular-nums; }
+    /* 카드 전체를 클릭 영역으로 확장 (이미지 포함 어디든 클릭 시 기사로 이동) */
+    .card-foot a::after { content: ""; position: absolute; inset: 0; z-index: 3; }
+    .card:hover .card-title { color: #ffd9e6; }
+
+    footer { text-align: center; padding: 26px 20px 34px; font-size: 12px; color: var(--muted); }
+  </style>
+</head>
+<body>
+
+<header>
+ <div class="header-inner">
+  <p class="meta">생성일: 2026년 12월 21일 (월) &nbsp;|&nbsp; 수집 기간: 2026.12.14 ~ 12.20</p>
+  <h1>미디어커머스 업계 동향 주간 리포트</h1>
+  <div class="headline-area">
+    <p class="headline-label">12월 3주차 핵심 이슈</p>
+    <div class="headlines">
+      <div class="hl"><span class="num">1</span><span class="txt">정부, 'K-뷰티 글로벌 No.1 도약 추진전략' 확정…기초원료 국산화·성장단계별 수출 지원</span></div>
+      <div class="hl"><span class="num">2</span><span class="txt">국토부, 새벽배송 기사 연속 야간근무 제한 추진…택배기사 79% "월 12회 제한 반대"</span></div>
+      <div class="hl"><span class="num">3</span><span class="txt">틱톡샵 내년 3월 한국 정식 출시…카카오는 카톡을 외부 쇼핑몰 AI 판매 채널로 개방</span></div>
+      <div class="hl"><span class="num">4</span><span class="txt">개인정보위, 스마트안경 첫 안내서…촬영·녹음 표시 기능 탑재 권고</span></div>
+      <div class="hl"><span class="num">5</span><span class="txt">미국 FDA, 허가 범위 넘어 효능 광고한 LED 마스크에 경고장…에이피알은 병·의원 장비 진출</span></div>
+    </div>
+  </div>
+ </div>
+</header>
+
+<main>
+
+  <!-- ① 화장품/뷰티 -->
+  <section class="section">
+    <div class="section-head"><span class="dot" style="background:var(--c1)"></span><h2>💄 화장품 / 뷰티</h2><span class="count">7</span><span class="hint">← 좌우로 넘겨보세요 →</span></div>
+    <div class="section-summary" style="border-left-color:var(--c1)">
+      <span class="ss-label" style="background:var(--c1)">이번주 이슈 요약</span>
+      <p>정부가 16일 국가바이오혁신위원회에서 <b>'K-뷰티 글로벌 No.1 도약 추진전략'</b>을 확정했다. 해외 의존도가 높은 화장품 기초원료의 국산화 연구개발을 지원하고, 기업을 시장 진입·성장·도약 3단계로 나눠 물류비와 국가별 규제·인증, 지식재산권 보호를 돕는다. 한국보건산업진흥원은 올해 화장품 수출이 33.2% 늘고 <b>내년에는 190억 달러(+25.2%)에 이를 것</b>으로 내다봤다. 11월 대미 수출은 1억 8,839만 달러로 97.9% 늘었고 톤당 평균 수출단가도 16.5% 올랐다. 국내 유통에서는 무신사가 올리브영에 입점 방해 정황에 대한 내용증명을 보내며 두 회사의 갈등이 공정 경쟁 문제로 번졌다. LG생활건강은 북미 매출 비중이 큰 퓨리토서울 인수를 검토 중이다. 올해 1~11월 화장품 행정처분 218건 가운데 66.5%가 광고업무정지였고, 일본에서는 K뷰티 구매자의 97.9%가 큐텐을 쓴다는 조사가 나왔다.</p>
+    </div>
+    <div class="rail">
+      <article class="card">
+        <div class="card-img" style="background-image:url('https://www.cosinkorea.com/data/photos/20261251/art_17974890492868_c4dc6a.jpg'), var(--g1)"><span class="card-tag" style="background:var(--c1)">정책</span><h3 class="card-title">정부, 'K-뷰티 글로벌 No.1 도약 추진전략' 확정…원료 국산화·성장단계별 지원</h3></div>
+        <div class="card-body">
+          <p class="card-summary">한성숙 국무총리가 16일 주재한 국가바이오혁신위원회 2차 회의에서 'K-뷰티 글로벌 No.1 도약 추진전략'이 의결됐다. 완제품에 비해 약한 화장품 기초원료의 국산화 연구개발을 지원하고, 산학 연계 교육으로 해마다 약 2,000명의 뷰티 전문인력을 키운다. 기업 지원은 시장 진입·성장·도약 3단계로 나눠 차등화하고, 글로벌 플랫폼·해외거점·신흥시장을 활용해 수출시장을 넓힌다. 중소기업이 혼자 풀기 어려운 해외 물류비, 국가별 규제·인증, 지식재산권 보호도 지원 대상으로 꼽혔다.</p>
+          <div class="card-impl"><b>시사점</b> 세부 사업 공고가 나오면 물류비와 해외 인증 지원 항목부터 확인해 신청할 만하다.</div>
+        </div>
+        <p class="card-foot"><a href="https://www.cosinkorea.com/news/article.html?no=58953" target="_blank">코스인코리아</a><span class="card-date">2026.12.17</span></p>
+      </article>
+      <article class="card">
+        <div class="card-img" style="background-image:url('https://www.jangup.com/news/thumbnail/202612/100804_72753_2431_v150.jpg'), var(--g1)"><span class="card-tag" style="background:var(--c1)">수출 전망</span><h3 class="card-title">내년 화장품 수출 190억 달러 전망…기초화장품 단일 품목 첫 100억 달러</h3></div>
+        <div class="card-body">
+          <p class="card-summary">한국보건산업진흥원의 '2026년 바이오헬스산업 수출 동향 및 2027년 전망'에 따르면 올해 화장품 수출은 33.2% 늘고 내년에는 190억 달러로 25.2% 더 증가할 전망이다. 10월 누적 기초화장용 제품 수출은 97.2억 달러로 38.9% 늘어 단일 품목 첫 연 100억 달러가 예상된다. 색조는 12.4억 달러로 3.0% 줄었다. 지역별로는 유럽(126억 달러, +33.6%)이 아시아·태평양을 제치고 최대 시장이 됐다. 성장 동력으로는 북미·유럽 오프라인 재주문, 중남미 수요, 색조 반등이 꼽혔다.</p>
+          <div class="card-impl"><b>시사점</b> 성장은 기초 스킨케어와 유럽이 이끌고 있다. 내년 해외 상품 구성도 기초 위주로 짜는 편이 낫다.</div>
+        </div>
+        <p class="card-foot"><a href="https://www.jangup.com/news/articleView.html?idxno=100804" target="_blank">장업신문</a><span class="card-date">2026.12.14</span></p>
+      </article>
+      <article class="card">
+        <div class="card-img" style="background-image:url('https://cdn.thebk.co.kr/news/photo/202612/313462_83877_3517.png'), var(--g1)"><span class="card-tag" style="background:var(--c1)">미국 시장</span><h3 class="card-title">11월 대미 화장품 수출 97.9% 증가…물량·단가 동반 상승</h3></div>
+        <div class="card-body">
+          <p class="card-summary">뷰티경제가 관세청 통계로 11월 8대 품목 대미 수출을 분석한 결과 수출총액은 9,520만 달러에서 1억 8,839만 달러로 97.9% 늘었다. 수출 중량은 69.9%, 톤당 평균 단가는 16.5% 올랐다. 기초화장용 제품은 1억 3,524만 달러로 124.3% 늘어 비중이 71.8%까지 커졌다. 마스크팩은 107.2% 늘며 수출 규모 2위에 올랐고 단가도 45.3% 상승했다. 샴푸는 141.0%로 증가율 1위였다. 메이크업·입술 제품은 수출액이 늘었지만 단가는 떨어졌다.</p>
+          <div class="card-impl"><b>시사점</b> 미국에서는 값을 올려도 기초와 마스크팩이 팔리고 있다. 가격 인하보다 구성을 키우는 쪽을 검토할 만하다.</div>
+        </div>
+        <p class="card-foot"><a href="https://www.thebk.co.kr/news/articleView.html?idxno=313462" target="_blank">뷰티경제</a><span class="card-date">2026.12.19</span></p>
+      </article>
+      <article class="card">
+        <div class="card-img" style="background-image:url('https://www.apparelnews.co.kr/upfiles/manage/202612/d7581e9407562d3775215f3d6b6a477b.jpg'), var(--g1)"><span class="card-tag" style="background:var(--c1)">유통 경쟁</span><h3 class="card-title">올리브영 vs 무신사 뷰티, 입점 갈등이 공정 경쟁 문제로 번져</h3></div>
+        <div class="card-body">
+          <p class="card-summary">무신사가 홍대·성수 등에 뷰티 매장을 열며 입점 브랜드를 늘리자, 올리브영이 무신사 입점 브랜드에 판촉 행사 제외나 진열 축소 같은 불이익을 줄 수 있다는 우려가 나왔다. 무신사는 브랜드사 제보를 바탕으로 8일 CJ올리브영에 유감 표명과 공정 경쟁 협조를 요청하는 내용증명을 보냈다. 업계에 알려진 올리브영 입점 브랜드의 비용 부담은 수수료·판매장려금·마케팅비를 합쳐 매출의 약 40% 수준이다. 지난해 화장품 책임판매업 신규 등록은 4,000건을 넘었다.</p>
+          <div class="card-impl"><b>시사점</b> 한 채널에 매출이 쏠리면 협상력이 약해진다. 무신사 뷰티 같은 대안 채널 조건을 미리 받아 둘 만하다.</div>
+        </div>
+        <p class="card-foot"><a href="https://www.apparelnews.co.kr/news/news_view/?idx=229689" target="_blank">어패럴뉴스</a><span class="card-date">2026.12.16</span></p>
+      </article>
+      <article class="card">
+        <div class="card-img" style="background-image:url('https://www.apparelnews.co.kr/upfiles/manage/202612/c78a5d8b9878d06d6c6b9c7319c12cf8.jpg'), var(--g1)"><span class="card-tag" style="background:var(--c1)">M&amp;A</span><h3 class="card-title">LG생활건강, 비건 스킨케어 '퓨리토서울' 인수 검토…거래가 4,000억 원대 거론</h3></div>
+        <div class="card-body">
+          <p class="card-summary">LG생활건강이 퓨리토서울을 보유한 하이네이처 지분 인수를 검토하고 있다. 거래가는 4,000억 원대로 거론되지만 회사는 11일 공시에서 구체적으로 정해진 것은 없다고 밝혔다. 퓨리토서울은 90여 개국에 수출하며 지난해 매출의 90% 이상을 해외에서 냈다. 하이네이처의 지난해 매출은 683억 9,000만 원으로 두 배 넘게 늘었고 영업이익은 204억 원이다. 올해 미국 타깃 뷰티 매장 611곳과 미국 올리브영에 입점했다.</p>
+          <div class="card-impl"><b>시사점</b> 센텔라·판테놀 같은 저자극 단품 하나로 북미 오프라인까지 간 사례다. 대표 단품을 좁혀 볼 만하다.</div>
+        </div>
+        <p class="card-foot"><a href="https://www.apparelnews.co.kr/news/news_view/?idx=229712" target="_blank">어패럴뉴스</a><span class="card-date">2026.12.17</span></p>
+      </article>
+      <article class="card">
+        <div class="card-img" style="background-image:url('https://www.cosinkorea.com/data/photos/20261251/art_17973107677304_1e488b.jpg'), var(--g1)"><span class="card-tag" style="background:var(--c1)">행정처분</span><h3 class="card-title">올해 화장품 행정처분 218건…66.5%가 광고업무정지</h3></div>
+        <div class="card-body">
+          <p class="card-summary">코스인코리아가 식약처 행정처분 공개 내역을 집계한 결과 올해 1~11월 화장품 처분은 218건, 대상 업체는 195곳이었다. 광고업무정지가 145건(66.5%)으로 가장 많았고 판매업무정지 17건, 제조업무정지 7건이 뒤를 이었다. 제품군별로는 스킨케어 74건, 바디케어 31건, 헤어케어 20건 순이며 바디케어는 25건이 8~10월에 몰렸다. 공통된 위반은 화장품을 의약품으로 오인하게 하는 표현이었고, 올해는 AI 가상 전문가 광고 금지와 PDRN 원료 광고 집중 점검도 더해졌다.</p>
+          <div class="card-impl"><b>시사점</b> 처분 세 건 중 두 건이 광고 문구다. 인플루언서 콘텐츠까지 문구 점검 범위에 넣어야 한다.</div>
+        </div>
+        <p class="card-foot"><a href="https://www.cosinkorea.com/news/article.html?no=58939" target="_blank">코스인코리아</a><span class="card-date">2026.12.15</span></p>
+      </article>
+      <article class="card">
+        <div class="card-img" style="background-image:url('https://www.jangup.com/news/photo/202612/100843_72798_556.jpg'), var(--g1)"><span class="card-tag" style="background:var(--c1)">일본 시장</span><h3 class="card-title">일본 K뷰티 구매자 97.9%가 큐텐 이용…메가와리 전 '후기 선점'이 관건</h3></div>
+        <div class="card-body">
+          <p class="card-summary">화이트큐브가 한국 화장품 구매 경험이 있는 일본 소비자 931명을 조사한 결과 97.9%가 큐텐에서 한국 화장품을 산다고 답했다. 월 1회 이상 구매 비율은 79.1%로 아마존(29.3%)의 약 2.7배였다. 메가와리 구매자의 83.9%가 행사 전부터 제품을 찾아봤고, 그중 57.8%는 1주일 이상 앞서 탐색했다. 광고를 보고 바로 산다는 응답은 3.2%뿐이었고, 처음 보는 브랜드는 할인(22.0%)보다 후기(69.0%)를 먼저 확인했다. 80.4%는 행사 때 새 브랜드 제품도 함께 산다고 답했다.</p>
+          <div class="card-impl"><b>시사점</b> 일본 메가와리는 할인 폭보다 행사 2주 전 후기 수가 성패를 가른다. 체험단 일정을 앞당기는 편이 낫다.</div>
+        </div>
+        <p class="card-foot"><a href="https://www.jangup.com/news/articleView.html?idxno=100843" target="_blank">장업신문</a><span class="card-date">2026.12.18</span></p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ② 아이웨어·패션잡화 -->
+  <section class="section">
+    <div class="section-head"><span class="dot" style="background:var(--c2)"></span><h2>👓 아이웨어 · 레인부츠 / 패션잡화</h2><span class="count">7</span><span class="hint">← 좌우로 넘겨보세요 →</span></div>
+    <div class="section-summary" style="border-left-color:var(--c2)">
+      <span class="ss-label" style="background:var(--c2)">이번주 이슈 요약</span>
+      <p>개인정보보호위원회가 18일 <b>스마트안경 개인정보보호 안내서</b>를 처음 내놨다. 제조사에는 촬영·녹음 사실을 주변에서 알 수 있는 표시 기능과 무력화 방지, 얼굴 식별 기본 차단을 권고했다. 10일 출시된 젠틀몬스터의 인텔리전트 아이웨어는 19일부터 7개 매장에서 현장 선결제를 받는다. 중국은 19일 대학원 입시에서 안경을 쓴 수험생 모두에게 안경을 벗고 검사를 받게 했다. 날씨도 시장을 흔들었다. 12월 들어 비가 잦고 따뜻해 <b>CJ온스타일의 레인부츠 주문 금액이 세 배 넘게 늘었고</b> 지그재그 레인부츠 거래액도 140% 증가했다. 반면 주요 아웃도어 7개 브랜드의 12월 1~13일 매출은 40% 가까이 줄었다. 락피쉬웨더웨어는 새 로고를 공개하고 일본 첫 대형 매장인 오사카 신사이바시점을 열었고, 유니클로는 국내 연매출 2조 원을 넘겼다.</p>
+    </div>
+    <div class="rail">
+      <article class="card">
+        <div class="card-img" style="background-image:url('https://img7.yna.co.kr/photo/yna/YH/2026/11/25/PYH2026112511420001300_P4.jpg'), var(--g2)"><span class="card-tag" style="background:var(--c2)">스마트안경</span><h3 class="card-title">개인정보위, 스마트안경 첫 안내서…촬영·녹음 표시 기능 탑재 권고</h3></div>
+        <div class="card-body">
+          <p class="card-summary">개인정보보호위원회가 18일 '스마트글래스 개인정보보호 안내서'를 공개했다. 제조사에는 촬영·녹음 사실을 주변에서 알아챌 수 있는 표시 기능을 넣고 이를 우회·무력화하지 못하게 하라고 권고했다. AI 기능은 사용자가 명령할 때만 작동하게 하고, 의도치 않게 찍힌 주변은 흐리게 처리하도록 했다. 이용자에게는 촬영 전 상대에게 알리고 표시장치를 가리지 말라고 당부했다. 화장실·목욕탕, 시험장·법원·군사시설 촬영은 법으로 금지된다. 국회에는 표시 기능 의무화와 미고지 과태료 법안이 올라가 있다.</p>
+          <div class="card-impl"><b>시사점</b> 표시등과 촬영 고지가 기본이 되면 스마트안경 디자인 제약도 커진다. 일반 안경 수요에는 당분간 영향이 적다.</div>
+        </div>
+        <p class="card-foot"><a href="https://www.yna.co.kr/view/AKR20261218110100530" target="_blank">연합뉴스</a><span class="card-date">2026.12.18</span></p>
+      </article>
+      <article class="card">
+        <div class="card-img" style="background-image:url('https://www.ktnews.com/news/thumbnail/202612/151051_135327_495_v150.jpg'), var(--g2)"><span class="card-tag" style="background:var(--c2)">AI 아이웨어</span><h3 class="card-title">젠틀몬스터, AI 아이웨어 체험 매장 확대…7개 매장서 현장 선결제</h3></div>
+        <div class="card-body">
+          <p class="card-summary">젠틀몬스터가 18일 스타필드 하남점을 리뉴얼해 구글·삼성전자와 만든 '인텔리전트 아이웨어' 전용 체험 공간을 열었다. 태블릿 시나리오로 실시간 번역, 식재료 인식과 레시피 추천, 일정 연동 같은 기능을 시연한다. 제품은 안경 프레임 2종과 선글라스 프레임 4종을 기반으로 16가지 디자인이며 무게는 약 41g, 한 번 충전으로 최대 9시간 쓴다. 두 차례 프리오더에서 일부 모델이 몇 시간 만에 초도 물량을 소진했고, 19일부터 7개 매장에서 현장 선결제를 받는다.</p>
+          <div class="card-impl"><b>시사점</b> AI 안경도 결국 착용해 보고 사는 제품이다. 오프라인 피팅 경험을 어떻게 줄지가 경쟁 포인트가 된다.</div>
+        </div>
+        <p class="card-foot"><a href="https://www.ktnews.com/news/articleView.html?idxno=151051" target="_blank">한국섬유신문</a><span class="card-date">2026.12.18</span></p>
+      </article>
+      <article class="card">
+        <div class="card-img" style="background-image:url('https://wimg.sedaily.com/news/cms/2026/12/19/rcv.YNA.20261116.PYH2026111610060001300_P1.jpg'), var(--g2)"><span class="card-tag" style="background:var(--c2)">AI 부정행위</span><h3 class="card-title">中 대학원 입시 "쓰고 있는 안경 전부 벗으세요"…스마트안경 부정행위 차단</h3></div>
+        <div class="card-body">
+          <p class="card-summary">중국 교육부는 19일부터 이틀간 치러진 2027학년도 석사과정 대학원 입학시험에서 AI를 활용한 부정행위 단속을 강화했다. 베이징·상하이 등은 안경을 쓴 수험생에게 입실할 때 안경을 벗고 별도 검사를 받게 했다. 허베이성은 평소 스마트안경을 쓰는 수험생에게 시험 당일 일반 안경으로 바꾸도록 했고, 후베이성은 스마트반지까지 반입을 막았다. 지린성은 보안검색대와 금속탐지기 이중 검색에 안면인식을 더했다. 중국은 6월 가오카오에서도 안경 검사를 강화했다.</p>
+          <div class="card-impl"><b>시사점</b> 외형만으로 일반 안경과 구분이 안 되는 것이 오히려 규제를 부른다. 국내 시험장 규정 변화도 지켜볼 만하다.</div>
+        </div>
+        <p class="card-foot"><a href="https://www.sedaily.com/article/20128715" target="_blank">서울경제</a><span class="card-date">2026.12.19</span></p>
+      </article>
+      <article class="card">
+        <div class="card-img" style="background-image:url('https://img.hankyung.com/photo/202612/01.46742611.1.jpg'), var(--g2)"><span class="card-tag" style="background:var(--c2)">레인부츠</span><h3 class="card-title">12월인데 레인부츠 주문 세 배…비 잦은 겨울에 여름 상품 특수</h3></div>
+        <div class="card-body">
+          <p class="card-summary">겨울인데도 눈보다 비가 잦자 레인부츠와 우양산 판매가 늘었다. CJ온스타일의 12월 1~8일 레인부츠 주문 금액은 지난해보다 세 배 넘게 늘었고 헌터 '플레이 숏 레인부츠'가 1위였다. 지그재그에서는 11월 8일~12월 7일 레인부츠 거래액이 140%, 우양산이 352% 늘었다. 무신사의 12월 3~8일 레인부츠 거래액도 102% 증가했다. 아우터는 헤비 다운과 롱패딩이 줄고 경량 패딩, 퍼·플리스가 늘었다. CJ온스타일 패딩 주문 중 숏 경량 비중은 16%에서 약 50%로 커졌다.</p>
+          <div class="card-impl"><b>시사점</b> 레인부츠를 여름 상품으로만 운영할 이유가 줄었다. 겨울 기획전에 숏 레인부츠를 넣어 볼 만하다.</div>
+        </div>
+        <p class="card-foot"><a href="https://www.hankyung.com/article/202612149227i" target="_blank">한국경제</a><span class="card-date">2026.12.15</span></p>
+      </article>
+      <article class="card">
+        <div class="card-img" style="background-image:url('https://www.apparelnews.co.kr/upfiles/manage/202612/9f56825229df2893f83d49890e8b4ffd.png'), var(--g2)"><span class="card-tag" style="background:var(--c2)">기후 리스크</span><h3 class="card-title">사라진 겨울에 아웃도어 12월 매출 40% 급감</h3></div>
+        <div class="card-body">
+          <p class="card-summary">K2·네파·밀레·블랙야크·아이더·컬럼비아·코오롱스포츠 7개 아웃도어 브랜드의 12월 1~13일 매출이 지난해보다 40% 가까이 줄었다. 브랜드별 감소 폭은 29~44%다. 11월까지 연간 누적 매출이 0.5% 감소에 그쳤던 것과 대비된다. 12월 첫 주 서울 평균기온은 8.9℃로 지난해보다 8℃ 이상 높았다. 코트형·롱 다운 판매는 절반 수준이다. 업체들은 내년 추동 헤비 아우터 기획을 줄이고 초도 물량을 낮춰 리오더로 대응하는 쪽으로 방향을 잡고 있다.</p>
+          <div class="card-impl"><b>시사점</b> 계절 상품은 초도 물량을 줄이고 날씨를 보며 추가 생산하는 방식이 기본이 되고 있다.</div>
+        </div>
+        <p class="card-foot"><a href="https://www.apparelnews.co.kr/news/news_view/?idx=229708" target="_blank">어패럴뉴스</a><span class="card-date">2026.12.17</span></p>
+      </article>
+      <article class="card">
+        <div class="card-img" style="background-image:url('https://www.apparelnews.co.kr/upfiles/manage/202612/2a20abb55f43e6c9cd61871b7165bb23.jpg'), var(--g2)"><span class="card-tag" style="background:var(--c2)">레인부츠</span><h3 class="card-title">락피쉬웨더웨어, 새 로고 공개…일본 첫 대형 매장 오사카점에 적용</h3></div>
+        <div class="card-body">
+          <p class="card-summary">에이유브랜즈의 락피쉬웨더웨어가 17일 새 로고를 공개했다. 유니언잭과 콘월, 실리 제도 등 기원을 담은 기존 로고를 클래식한 세리프체의 간결한 워드마크로 바꾸고 블루와 골드를 조합했다. 나라와 채널이 달라도 같은 브랜드로 알아볼 수 있게 하려는 개편이다. 새 로고는 일본 첫 대형 플래그십인 오사카 신사이바시점에 먼저 적용하고 국내외 채널에 차례로 넓힌다. 레인부츠로 시작해 메리제인, 스니커즈, 겨울 신발, 액세서리로 품목을 넓혀 왔다.</p>
+          <div class="card-impl"><b>시사점</b> 레인부츠 경쟁사가 일본 오프라인에 대형 매장을 냈다. 일본 판로를 볼 때 이 매장 반응을 참고할 만하다.</div>
+        </div>
+        <p class="card-foot"><a href="https://www.apparelnews.co.kr/news/news_view/?idx=229719" target="_blank">어패럴뉴스</a><span class="card-date">2026.12.17</span></p>
+      </article>
+      <article class="card">
+        <div class="card-img" style="background-image:url('https://www.apparelnews.co.kr/upfiles/manage/202612/e19ae615e8d918eda755a5fc7a05afe6.jpg'), var(--g2)"><span class="card-tag" style="background:var(--c2)">SPA</span><h3 class="card-title">유니클로 국내 연매출 2조 원 돌파…영업이익률 23%</h3></div>
+        <div class="card-body">
+          <p class="card-summary">에프알엘코리아의 2026 회계연도(2025년 9월~2026년 8월) 매출은 2조 187억 원으로 49.3% 늘었다. 영업이익은 4,634억 원으로 71.4% 늘었고 영업이익률은 20%에서 23%로 높아졌다. 성인 의류 중간 가격 4만 9,900원으로 환산하면 연 4,000만 장 넘게 팔린 셈이다. 기능성 기본 상품에 더해 배기 배럴 레그 진처럼 디자인과 핏으로 찾는 상품이 늘었다. 매장 수는 4년째 130개 안팎으로 유지하면서 비효율 점포를 정리하고 대형 매장을 늘렸다.</p>
+          <div class="card-impl"><b>시사점</b> 매장 수를 늘리지 않고 점포당 매출을 키웠다. 매장 확장보다 핵심 상품 적중률이 실적을 가른다.</div>
+        </div>
+        <p class="card-foot"><a href="https://www.apparelnews.co.kr/news/news_view/?idx=229687" target="_blank">어패럴뉴스</a><span class="card-date">2026.12.16</span></p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ③ 뷰티 디바이스 -->
+  <section class="section">
+    <div class="section-head"><span class="dot" style="background:var(--c3)"></span><h2>💫 뷰티 디바이스 (홈뷰티 기기)</h2><span class="count">6</span><span class="hint">← 좌우로 넘겨보세요 →</span></div>
+    <div class="section-summary" style="border-left-color:var(--c3)">
+      <span class="ss-label" style="background:var(--c3)">이번주 이슈 요약</span>
+      <p>미국 FDA가 15일 공개한 경고장에서 <b>주름 치료 용도로만 허가받은 LED 마스크를 콜라겐 생성·멜라닌 억제 효과가 있다고 광고한 업체</b>를 지적했다. 허가 때보다 파장 수가 늘어난 사양 변경과 수입사의 품질계약 미비도 문제 삼았다. 국내에서는 홈뷰티와 병·의원 장비의 경계가 흐려지고 있다. 에이피알은 15일 미용 의료기기 '메디큐브 맥스트리' 간담회에서 <b>5년간 1만 대를 팔고 절반 이상을 해외에서 내겠다</b>고 밝혔다. 반대로 병·의원 장비 회사 원텍은 카리나를 모델로 첫 가정용 기기 '올리지오 블룸'을 내놨다. 클래시스는 고주파 장비 볼뉴머로 중국 NMPA 3등급 허가를 받았다. 더파운더즈는 필러 회사 셀락바이오에 투자했고 가전업체 쿠쿠도 스킨케어 기기를 키우고 있다. 해외에서는 로레알이 미용 주사제 회사 갈더마 지분 20%에 60억 유로를 투입하는 등 시술 쪽으로 무게를 옮기고 있다.</p>
+    </div>
+    <div class="rail">
+      <article class="card">
+        <div class="card-img" style="background-image:url('https://cdn.k-health.com/news/photo/202612/102950_205241_381.png'), var(--g3)"><span class="card-tag" style="background:var(--c3)">FDA 규제</span><h3 class="card-title">美 FDA, '콜라겐 촉진' 광고한 LED 마스크에 경고장…허가 범위 밖 효능 지적</h3></div>
+        <div class="card-body">
+          <p class="card-summary">미국 FDA가 10월 14일 텍사스의 에머지 테크놀로지스에 보낸 경고장을 12월 15일 공개했다. 이 회사의 LED 마스크는 510(k)로 '얼굴 전체 주름 치료' 용도만 허가받았는데 콜라겐 생성, 탄력, 멜라닌 억제, 노화 지연 효과를 광고했다. 허가 때 파장은 2개였지만 실사한 제품은 4개를 냈다. 함께 판 목·턱선용 기기는 아예 허가 없이 팔린 것으로 판단됐다. 수입사가 위탁 제조사와 품질계약을 맺지 않아 사양 변경을 몰랐던 점 등 품질관리 위반 7건도 지적됐다.</p>
+          <div class="card-impl"><b>시사점</b> 미국에 기기를 낼 때는 허가받은 용도 밖의 효능 문구를 상세페이지와 SNS에서 모두 빼야 한다.</div>
+        </div>
+        <p class="card-foot"><a href="https://www.k-health.com/news/articleView.html?idxno=102950" target="_blank">헬스경향</a><span class="card-date">2026.12.18</span></p>
+      </article>
+      <article class="card">
+        <div class="card-img" style="background-image:url('https://img.etoday.co.kr/pto_db/2026/12/20261215145535_2433860_1200_800.jpg'), var(--g3)"><span class="card-tag" style="background:var(--c3)">EBD</span><h3 class="card-title">에이피알, 미용 의료기기로 피부과 시장 진출…"5년간 1만 대, 절반은 해외"</h3></div>
+        <div class="card-body">
+          <p class="card-summary">에이피알이 15일 '메디큐브 맥스트리' 기자간담회를 열고 에너지 기반 미용 의료기기(EBD) 사업 전략을 공개했다. 향후 5년간 누적 1만 대를 팔고 절반 이상을 해외에서 낸다는 목표다. 관련 연구개발과 설비에 100억 원 넘게 투입했다. 맥스트리는 고강도 집속 초음파(HIFU)를 선과 면 단위로 전달하고 카트리지 안에 냉각수를 순환시킨다. 홈뷰티 기기 누적 판매 800만 대의 고객 기반을 시술과 홈케어 교차 구매로 잇겠다는 구상이다. 내년 일본 등 아시아, 2~3년 뒤 미국·유럽 진출을 예상했다.</p>
+          <div class="card-impl"><b>시사점</b> 시술 뒤 집에서 쓰는 기기로 잇는 구조가 경쟁사의 기본 전략이 됐다. 홈케어 제품도 시술 연계 메시지를 준비할 만하다.</div>
+        </div>
+        <p class="card-foot"><a href="https://www.etoday.co.kr/news/view/2661154" target="_blank">이투데이</a><span class="card-date">2026.12.15</span></p>
+      </article>
+      <article class="card">
+        <div class="card-img" style="background-image:url('https://img1.newsis.com/2026/12/16/NISI20261216_0002321623_web.jpg'), var(--g3)"><span class="card-tag" style="background:var(--c3)">홈뷰티 진입</span><h3 class="card-title">병원 장비 회사 원텍, 카리나 앞세워 가정용 미용기기 시장 진출</h3></div>
+        <div class="card-body">
+          <p class="card-summary">고주파 시술 장비 '올리지오'로 알려진 원텍이 첫 가정용 미용기기 '올리지오 블룸'을 내놓고 카리나가 나온 광고를 16일 공개했다. 9월 발표한 소비자 대상(B2C) 사업 전략의 첫 제품이다. 6.78㎒ 고주파 모드, 에어 니들 샷, 이온토포레시스 세 기능을 넣었고 출력은 3단계로 조절한다. 원텍은 시술, 홈뷰티, 화장품에 같은 브랜드를 쓰는 '뷰티 토탈 솔루션'을 내세웠고 광고를 해외 주요 시장에도 내보낼 계획이다. 3분기 누적 매출은 약 1,240억 원으로 해외 비중이 75.4%다.</p>
+          <div class="card-impl"><b>시사점</b> 병원 장비 이름을 단 가정용 기기가 늘고 있다. 시술 브랜드가 없는 쪽은 사용 편의와 사후관리로 차별점을 잡아야 한다.</div>
+        </div>
+        <p class="card-foot"><a href="https://www.newsis.com/view/NISX20261216_0003911743" target="_blank">뉴시스</a><span class="card-date">2026.12.16</span></p>
+      </article>
+      <article class="card">
+        <div class="card-img" style="background-image:url('https://image.edaily.co.kr/images/Photo/files/NP/S/2026/12/PS26121400610.jpg'), var(--g3)"><span class="card-tag" style="background:var(--c3)">중국 인허가</span><h3 class="card-title">클래시스 볼뉴머, 중국 NMPA 3등급 허가…4년 내 2,000대 목표</h3></div>
+        <div class="card-body">
+          <p class="card-summary">클래시스가 모노폴라 고주파 장비 '볼뉴머'로 중국 NMPA 3등급 의료기기 허가를 받았다고 14일 밝혔다. 중국 4개 대형 의료기관 284명 대상 비교 임상에서 시술 3개월 뒤 주름 개선 기준 충족 비율이 95.8%로 대조군(86.5%)보다 높았다. 그랜드뷰리서치 등에 따르면 세계 EBD 시장은 2025년 75억 달러에서 2030년 141억 달러로 커지고 중국 비중은 14%에서 20%로 높아질 전망이다. 클래시스는 4년 안에 중국 누적 2,000대, 점유율 30% 이상을 노린다.</p>
+          <div class="card-impl"><b>시사점</b> 중국은 3등급 허가 자체가 진입장벽이다. 기기 수출을 검토한다면 인허가 기간부터 계산해야 한다.</div>
+        </div>
+        <p class="card-foot"><a href="https://www.edaily.co.kr/News/Read?newsId=02466566645678520&amp;mediaCodeNo=257" target="_blank">이데일리</a><span class="card-date">2026.12.14</span></p>
+      </article>
+      <article class="card">
+        <div class="card-img" style="background-image:url('https://img.asiatoday.co.kr/file/2026y/12m/18d/2026121801001430400078421.jpg'), var(--g3)"><span class="card-tag" style="background:var(--c3)">시장 재편</span><h3 class="card-title">뷰티·가전업계 모두 눈독…판 커지는 미용 의료기기 시장</h3></div>
+        <div class="card-body">
+          <p class="card-summary">K뷰티 기업들이 화장품으로 쌓은 자본과 인지도를 바탕으로 미용 의료기기로 넘어가고 있다. 에이피알은 국내 피부과 34곳에 맥스트리를 공급했고 가산동 공장을 의료기기 전용으로 바꿔 월 200대 생산을 목표로 한다. 아누아를 운영하는 더파운더즈는 필러 생산기업 셀락바이오에 130억 원을 투자하고 합작법인을 세웠다. 가전업체 쿠쿠는 7월 낸 스킨케어 기기로 네이버 연말 세일 가전 부문 판매 1위를 기록했고, 전국 180여 곳의 서비스망을 강점으로 내세운다.</p>
+          <div class="card-impl"><b>시사점</b> 가전업체는 사후관리망으로 들어오고 있다. AS 기간과 수리 절차를 상세페이지에 분명히 적어 둘 만하다.</div>
+        </div>
+        <p class="card-foot"><a href="https://www.asiatoday.co.kr/kn/view.php?key=20261218010007842" target="_blank">아시아투데이</a><span class="card-date">2026.12.18</span></p>
+      </article>
+      <article class="card">
+        <div class="card-img" style="background-image:url('https://pds.joongang.co.kr/news/component/htmlphoto_mmdata/202612/20/96d2da77-befd-452d-be9f-69e5f77e9519.jpg'), var(--g3)"><span class="card-tag" style="background:var(--c3)">시술 수요</span><h3 class="card-title">비만약이 바꾼 미용 시장…로레알, 갈더마 지분에 60억 유로</h3></div>
+        <div class="card-body">
+          <p class="card-summary">블룸버그 비즈니스위크에 따르면 로레알은 최근 2년간 미용 주사제 기업 갈더마 지분 20%, 미국 미용 클리닉 체인 스킨스피릿 지분 36.1%, 중국 클리닉 체인 예스스킨 지분 70%를 확보했다. 갈더마 지분에만 60억 유로를 썼다. 비만치료제로 살을 뺀 뒤 얼굴 볼륨과 탄력이 무너지는 '오젬픽 페이스'가 새 시술 수요를 만들고 있다. 그랜드뷰리서치는 세계 미용 주사제 시장이 2033년 약 240억 달러로 지금의 두 배 가까이 커질 것으로 봤다.</p>
+          <div class="card-impl"><b>시사점</b> 시술 고객은 홈케어에도 돈을 더 쓴다. 탄력·볼륨 관리 기기의 타깃을 시술 경험자로 좁혀 볼 만하다.</div>
+        </div>
+        <p class="card-foot"><a href="https://www.joongang.co.kr/article/25489154" target="_blank">중앙일보</a><span class="card-date">2026.12.20</span></p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ④ 미디어커머스 공통 -->
+  <section class="section">
+    <div class="section-head"><span class="dot" style="background:var(--c4)"></span><h2>🛒 미디어커머스 공통</h2><span class="count">7</span><span class="hint">← 좌우로 넘겨보세요 →</span></div>
+    <div class="section-summary" style="border-left-color:var(--c4)">
+      <span class="ss-label" style="background:var(--c4)">이번주 이슈 요약</span>
+      <p>국토교통부가 16일 공개한 '제2차 생활물류서비스산업 발전 기본계획안'에 <b>심야·새벽배송 기사의 연속 야간근무 제한과 최소 휴식 기준</b>이 들어가면서 반발이 커졌다. 국회 개정안대로면 야간작업은 연속 3일, 월 12회로 묶인다. 택배기사의 79%가 반대했고 영업점의 72.2%는 지금처럼 운영하기 어렵다고 답했다. 틱톡은 <b>내년 3월 한국에 틱톡샵을 정식 출시</b>한다. 미국 틱톡샵에서는 블랙프라이데이 기간 라이브 방송이 255% 늘었고 메디큐브가 주말 매출 1위에 올랐다. AI 에이전트 경쟁도 본격화했다. 카카오는 자사몰을 카카오톡 AI와 연결해 채팅방에서 주문·결제까지 끝내는 '카나나 비즈니스 커넥트'를 열었고, 네이버는 쇼핑·예약을 대신하는 AI 비서 '버드'를 내놨다. 패션 플랫폼들은 외부 AI의 쇼핑은 받아들이면서 대리 상담은 막고 있다. 미국은 쿠팡 제재를 계속 문제 삼고 있고, 통상교섭본부장 방미에 공정위도 합류했다.</p>
+    </div>
+    <div class="rail">
+      <article class="card">
+        <div class="card-img" style="background-image:url('https://pimg.mk.co.kr/news/cms/202612/18/news-p.v1.20261218.ae42b8da218f4e6a8dc8aba898ce1624_R.png'), var(--g4)"><span class="card-tag" style="background:var(--c4)">물류 규제</span><h3 class="card-title">새벽배송 기사 야간근무 '월 12회' 제한 추진…택배기사 79% 반대</h3></div>
+        <div class="card-body">
+          <p class="card-summary">국토부가 16일 공청회에서 공개한 2027~2031년 '제2차 생활물류서비스산업 발전 기본계획안'에 심야·새벽배송 종사자의 연속 야간근무 제한과 최소 휴식 기준 마련이 담겼다. 국회에 발의된 산업안전보건법 개정안은 야간작업을 연속 3일, 월 12회로 제한하고 작업 뒤 11시간 연속 휴식을 보장하도록 했다. 택배기사 1,412명 조사에서 79%가 월 12회 제한에 반대했고, 영업점 대표 151명 중 72.2%는 지금처럼 새벽배송을 운영하기 어렵다고 답했다. 업계는 배송비·멤버십 요금 인상을 우려한다.</p>
+          <div class="card-impl"><b>시사점</b> 제한이 시행되면 새벽배송 운임이 오를 수 있다. 내년 물류비 계획에 인상분을 미리 넣어 두는 편이 낫다.</div>
+        </div>
+        <p class="card-foot"><a href="https://www.mk.co.kr/article/12237738" target="_blank">매일경제</a><span class="card-date">2026.12.18</span></p>
+      </article>
+      <article class="card">
+        <div class="card-img" style="background-image:url('https://image.dnews.co.kr/photo/photo/2026/12/17/202612171112493940748-2-714153.png'), var(--g4)"><span class="card-tag" style="background:var(--c4)">틱톡샵</span><h3 class="card-title">틱톡샵, 내년 3월 한국 상륙…카테고리·물류 조직 갖춘 오픈마켓형</h3></div>
+        <div class="card-body">
+          <p class="card-summary">틱톡이 내년 3월 국내에 틱톡샵을 정식 출시한다. 서울 근무 채용공고 31건 중 13건이 틱톡샵 직무였고 그중 카테고리 관리가 가장 많아 오픈마켓과 비슷한 조직을 꾸리고 있다. 물류 직무는 중국 본사 물류팀과의 협업을 요구한다. 업계는 판매대행사, 물류사, 신생 브랜드가 먼저 수혜를 볼 것으로 본다. 반짝 공동구매 대신 수백 명의 크리에이터가 상품 링크를 연중 걸어 두는 구조로 바뀐다는 의미다. 미국 틱톡샵 뷰티 상위 10개 브랜드도 대부분 신생 브랜드였다.</p>
+          <div class="card-impl"><b>시사점</b> 3월 출시 전에 샘플 발송과 수수료 정산을 맡길 대행사를 정해 두면 초기 노출을 잡기 쉽다.</div>
+        </div>
+        <p class="card-foot"><a href="https://www.dnews.co.kr/uhtml/view.jsp?idxno=202612171112493940748" target="_blank">대한경제</a><span class="card-date">2026.12.18</span></p>
+      </article>
+      <article class="card">
+        <div class="card-img" style="background-image:url('https://cdn.byline.network/wp-content/uploads/2026/12/kanana-business-connect.webp'), var(--g4)"><span class="card-tag" style="background:var(--c4)">AI 커머스</span><h3 class="card-title">카카오, 카톡을 외부 쇼핑몰 AI 판매 채널로 개방…'카나나 비즈니스 커넥트'</h3></div>
+        <div class="card-body">
+          <p class="card-summary">카카오가 16일 외부 사업자의 서비스와 카카오 AI 에이전트를 연결하는 '카나나 비즈니스 커넥트'를 공개했다. 톡스토어에 입점하지 않아도 자사몰을 연동하면 카카오톡 채팅방에서 AI가 상품을 추천하고 장바구니에 담아 카카오페이 결제까지 끝낸다. 주문은 자사몰의 기존 회원 계정과 주문 시스템으로 처리돼 자사몰에서 그대로 확인할 수 있다. 한 번 연동하면 이후 나올 개인 AI 에이전트에서도 상품이 노출된다. 아임웹, W컨셉, 퀸잇, 현대홈쇼핑, 아이허브 등이 첫 파트너로 합류했다.</p>
+          <div class="card-impl"><b>시사점</b> 아임웹 기반 자사몰이라면 연동 조건부터 확인할 만하다. 카톡 채널 상담이 곧 구매 창구가 된다.</div>
+        </div>
+        <p class="card-foot"><a href="https://byline.network/2026/12/kakao-ai-agent/" target="_blank">바이라인네트워크</a><span class="card-date">2026.12.16</span></p>
+      </article>
+      <article class="card">
+        <div class="card-img" style="background-image:url('https://img.hankyung.com/photo/202612/01.46765020.1.png'), var(--g4)"><span class="card-tag" style="background:var(--c4)">AI 비서</span><h3 class="card-title">네이버 AI 비서 '버드' 출시…쇼핑 최저가 비교부터 예약·결제까지</h3></div>
+        <div class="card-body">
+          <p class="card-summary">네이버가 16일 개인형 AI 에이전트 '버드'를 내놨다. 쇼핑, 예약, 지도, 캘린더, 메일 등 네이버 서비스를 자체 API로 연결해 화면을 읽고 버튼을 누르는 방식보다 빠르게 처리한다. 네이버는 쿠폰 적용 최저가 비교 등에서 다른 에이전트보다 최대 8배 빠르다고 설명했다. 특정 브랜드 상품을 가격순으로 찾아 구매처와 후기 요약, 카드 할인 정보까지 정리해 준다. 결제와 예약 확정은 이용자가 직접 승인한다. 대상은 본인 인증을 마친 만 19세 이상 회원이다.</p>
+          <div class="card-impl"><b>시사점</b> AI가 후기를 요약해 비교하는 구조라 스마트스토어 후기의 양과 구체성이 노출을 좌우하게 된다.</div>
+        </div>
+        <p class="card-foot"><a href="https://www.hankyung.com/article/202612163868i" target="_blank">한국경제</a><span class="card-date">2026.12.16</span></p>
+      </article>
+      <article class="card">
+        <div class="card-img" style="background-image:url('https://img7.yna.co.kr/etc/inner/KR/2026/12/17/AKR20261217150700030_02_i_P4.jpg'), var(--g4)"><span class="card-tag" style="background:var(--c4)">플랫폼 정책</span><h3 class="card-title">패션 플랫폼, 외부 AI 쇼핑엔 문 열고 대리 상담엔 빗장</h3></div>
+        <div class="card-body">
+          <p class="card-summary">에이블리는 외부 AI 에이전트나 자동화 프로그램이 고객 대신 상담을 요청하면 제한한다고 공지했다. 원치 않는 주문 취소·환불이나 개인정보 노출 위험 때문이다. 지그재그는 상담 시 본인 확인을 유지하고 W컨셉도 대리 상담을 막을 예정이다. 무신사와 29CM는 전화 상담, 후기 등록, 체험단 참여에서 AI 대리 활동을 제한했다. 반면 쇼핑은 적극 연다. W컨셉은 네이버 '버드'와 카카오 '카나나 비즈니스 커넥트'에, 무신사는 오픈AI '닷츠'와 메타 '뮤즈'에 연결했다.</p>
+          <div class="card-impl"><b>시사점</b> AI가 대신 쓴 후기와 문의가 늘어난다. 자사몰도 후기 작성자 본인 확인 규정을 정해 둘 때다.</div>
+        </div>
+        <p class="card-foot"><a href="https://www.yna.co.kr/view/AKR20261217150700030" target="_blank">연합뉴스</a><span class="card-date">2026.12.18</span></p>
+      </article>
+      <article class="card">
+        <div class="card-img" style="background-image:url('https://img1.newsis.com/2026/12/17/NISI20261217_0002323204_web.jpg'), var(--g4)"><span class="card-tag" style="background:var(--c4)">라이브커머스</span><h3 class="card-title">美 틱톡샵 블프 라이브 255% 증가…메디큐브 주말 매출 1위</h3></div>
+        <div class="card-body">
+          <p class="card-summary">CNN에 따르면 올해 블랙프라이데이 기간 미국 틱톡샵의 라이브 방송 규모는 지난해보다 255% 늘었다. 블랙프라이데이부터 사이버먼데이까지 나흘간 1,000만 명이 쇼핑했고 크리에이터 250만 명이 10억 달러 넘는 매출을 올렸다. 명품 리셀 매출의 약 94%가 라이브에서 나왔다. 소셜커머스 분석업체 참에 따르면 메디큐브는 블프 주말 미국 틱톡샵 매출 1위로 콜라겐 마스크팩 등을 70만 개 넘게 팔아 약 1,700만 달러를 벌었다. 얼타뷰티·세포라·베스트바이도 입점해 있다.</p>
+          <div class="card-impl"><b>시사점</b> 미국 틱톡샵은 라이브가 매출의 중심이다. 국내 3월 출시 때도 숏폼만이 아니라 라이브 운영 인력을 함께 봐야 한다.</div>
+        </div>
+        <p class="card-foot"><a href="https://www.newsis.com/view/NISX20261217_0003914018" target="_blank">뉴시스</a><span class="card-date">2026.12.17</span></p>
+      </article>
+      <article class="card">
+        <div class="card-img" style="background-image:url('https://img1.newsis.com/2026/12/19/NISI20261219_0002324391_web.jpg'), var(--g4)"><span class="card-tag" style="background:var(--c4)">통상</span><h3 class="card-title">美, 연일 쿠팡 제재 문제 제기…통상본부장 방미에 공정위도 합류</h3></div>
+        <div class="card-body">
+          <p class="card-summary">박정성 산업통상부 통상교섭본부장이 18~22일 워싱턴에서 USTR 대표와 의회 관계자를 만나는데, 이번 대표단에 공정위 경쟁정책국도 포함됐다. 미국은 한국의 쿠팡 제재 등 플랫폼 규제가 미국 기업 차별이며 한미 무역 합의에 어긋난다고 주장한다. 미국이 한국 디지털 정책에 무역법 301조 조사를 벌일 가능성도 거론된다. 16일에는 미국상공회의소 산하 미한재계회의가 공정위의 공정거래법 시행령 개정안에 의견서를 냈다. 박 본부장은 사실관계를 설명하겠다고 밝혔다.</p>
+          <div class="card-impl"><b>시사점</b> 쿠팡 관련 규제 시행 시점이 통상 협상에 따라 늦춰질 수 있다. 입점 정책 변화는 확정 공지를 보고 움직이는 편이 낫다.</div>
+        </div>
+        <p class="card-foot"><a href="https://www.newsis.com/view/NISX20261220_0003916441" target="_blank">뉴시스</a><span class="card-date">2026.12.20</span></p>
+      </article>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  ⓒ 2026 미디어커머스 업계 동향 리포트 &nbsp;|&nbsp; 생성: Claude (claude-opus-5-5) &nbsp;|&nbsp; 수집 범위: 2026.12.14 ~ 12.20 &nbsp;|&nbsp; 카드뉴스 레이아웃
+</footer>
+
+<script>/* 주차 이동 바: 루트/리포트 폴더 어디서 열려도 weeknav.js 를 찾도록 경로 계산 */
+(function(){var s=document.createElement('script');s.src=(decodeURIComponent(location.pathname).indexOf('/리포트/')>=0?'../':'')+'weeknav.js';document.head.appendChild(s);})();</script>
+</body>
+</html>
